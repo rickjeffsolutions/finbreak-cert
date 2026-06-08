@@ -1,0 +1,92 @@
+# finbreak-cert .gitignore
+# last touched by me at like 2am after Kaspar deployed with his .env in the repo AGAIN
+# этого не должно быть здесь — никаких секретов, никогда
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+.eggs/
+
+# virtual envs — check WHICH one you're using before asking me why imports break
+venv/
+.venv/
+env/
+ENV/
+.env.bak
+# not .env itself — that's below with the secrets, duh
+
+# Node (cert preview UI thing, see /webapp)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+.yarn/install-state.gz
+
+# secrets — POR FAVOR, no subas esto al repo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+secrets.*.json
+config.local.*
+# TODO: remind Kaspar (#441) that aws_access_* patterns exist for a reason
+
+# build / dist artifacts
+dist/
+build/
+out/
+*.whl
+*.tar.gz
+
+# test & coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# cert template outputs — these get big fast, don't commit PDFs
+# (Lena had a 200MB cert bundle in her branch, never again)
+output/certs/
+*.pdf
+*.generated.html
+*.signed.xml
+
+# biosec zone shapefiles — binary, huge, tracked separately in the geo-data repo
+*.shp
+*.shx
+*.dbf
+*.prj
+zone_cache/
+
+# misc
+*.tmp
+*.bak
+scratch/
+TODO_local.txt
